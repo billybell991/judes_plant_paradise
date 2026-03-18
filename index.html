@@ -6,6 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#33691E">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
   <title>Jude's Plant Paradise 🌿</title>
   <style>
     :root {
@@ -1054,18 +1055,26 @@ function saveGarden() {
 // WEATHER — Open-Meteo (free, no API key)
 // ================================================================
 async function fetchWeather() {
+  let errMsg = '';
   try {
     const url = 'https://api.open-meteo.com/v1/forecast' +
       '?latitude=44.4334&longitude=-77.8833' +
-      '&daily=temperature_2m_min,temperature_2m_max,weathercode' +
+      '&daily=temperature_2m_min,temperature_2m_max,weather_code' +
       '&timezone=America%2FToronto&forecast_days=2';
     const res = await fetch(url);
-    if (!res.ok) throw new Error('bad response');
-    weather = await res.json();
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    // Support both old and new field name
+    if (data.daily && !data.daily.weathercode && data.daily.weather_code) {
+      data.daily.weathercode = data.daily.weather_code;
+    }
+    weather = data;
   } catch(e) {
     weather = null;
+    errMsg = e.message;
+    console.error('Weather fetch failed:', e);
   }
-  renderToday();
+  renderToday(errMsg);
 }
 
 function wxIcon(code) {
@@ -1117,6 +1126,7 @@ function buildNudges() {
   }
 
   // ── Per-plant nudges ──────────────────────────────────────────
+  const month = new Date().getMonth() + 1;
   const isHeatSeason = month >= 7 && month <= 8; // July & August
   for (const gi of garden) {
     const plant = PLANTS.find(p => p.id === gi.plantId);
@@ -1180,7 +1190,7 @@ function buildNudges() {
 // ================================================================
 // RENDER — TODAY
 // ================================================================
-function renderToday() {
+function renderToday(errMsg) {
   const now   = Date.now();
   const month = new Date().getMonth() + 1;
   const d     = weather?.daily;
@@ -1219,7 +1229,7 @@ function renderToday() {
           <div class="weather-emoji">🌿</div>
           <div class="weather-info">
             <h2>No connection</h2>
-            <p>Weather unavailable — check your internet and refresh.</p>
+            <p>Weather unavailable — check your internet and refresh.${errMsg ? ` <em style="font-size:11px;color:#999">(${errMsg})</em>` : ''}</p>
           </div>
         </div>
         ${cold ? `
@@ -1608,8 +1618,8 @@ function init() {
     new Date().toLocaleDateString('en-CA', opts);
 
   loadGarden();
-  renderToday();   // render with no weather first
-  fetchWeather();  // async — updates today when done
+  renderToday('');  // render with no weather first
+  fetchWeather();    // async — updates today when done
 }
 
 init();
