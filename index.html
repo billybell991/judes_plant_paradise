@@ -723,6 +723,34 @@
       line-height: 1.5;
     }
 
+    .water-guide {
+      background: #e8f4fd;
+      border-left: 4px solid var(--water);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 12px 14px;
+    }
+    .water-guide-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .wg-chip {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .wg-amount { background: var(--water); color: white; }
+    .wg-freq   { background: #c3e8fb; color: #1565c0; }
+    .wg-tip {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+    }
+
     .btn-add-from-detail {
       width: 100%;
       padding: 16px;
@@ -849,36 +877,40 @@ const PLANTS = [
   // ── VEGGIES ──────────────────────────────────────────────────
   {
     id: 'cherry-tomato', name: 'Cherry Tomatoes', emoji: '🍅', category: 'veggie',
-    waterDays: 2, harvestMin: 55, harvestMax: 80, perPot: 1,
+    waterDays: 2, waterDaysHeat: 1, waterLitres: 2, harvestMin: 55, harvestMax: 80, perPot: 1,
     sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: true,
     tagline: 'Sweet, prolific, and oh-so-satisfying',
+    waterTip: 'Pour about 2L slowly until a little water drips from the drainage holes — that\'s how you know the whole root zone is soaked. In July heat, water daily. Signs of overwatering: yellow lower leaves, soggy soil that never dries. Signs of underwatering: wilting stems and bone-dry soil.',
     proTip: 'Stake or cage them — they get tall! Pinch off suckers (little shoots growing between the main stem and a branch) for bigger fruits.',
     whenToStart: 'Start seeds indoors in early April. Move outside after May 20 once frost danger is past.',
     harvestNote: 'Pick when fully red or orange. The more you pick, the more they produce — don\'t be shy!',
   },
   {
     id: 'bush-beans', name: 'Bush Beans', emoji: '🫘', category: 'veggie',
-    waterDays: 2, harvestMin: 50, harvestMax: 65, perPot: 4,
+    waterDays: 2, waterDaysHeat: 1, waterLitres: 1.5, harvestMin: 50, harvestMax: 65, perPot: 4,
     sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: true,
     tagline: 'Direct-sow straight in the pot — foolproof!',
+    waterTip: 'Give 1.5L, letting it soak in slowly. In summer heat, water daily. Signs of overwatering: yellowing, droopy pods and sour-smelling soil. Signs of underwatering: curling leaves in the morning (not just from afternoon heat) and pods that wilt.',
     proTip: 'Don\'t transplant beans — they hate it! Sow seeds directly in your outdoor pot after May 20. They\'ll sprout in about a week.',
     whenToStart: 'Direct sow seeds straight into your outdoor container after May 20 — no indoor starting needed!',
     harvestNote: 'Pick when pencil-thick and firm. Don\'t let them get fat and stringy — harvest often!',
   },
   {
     id: 'kale', name: 'Kale', emoji: '🥬', category: 'veggie',
-    waterDays: 3, harvestMin: 55, harvestMax: 75, perPot: 2,
+    waterDays: 3, waterDaysHeat: 2, waterLitres: 1.5, harvestMin: 55, harvestMax: 75, perPot: 2,
     sun: 'Full Sun to Part Shade', difficulty: 'Easy', frostSensitive: false,
     tagline: 'Frost-hardy and great all the way into fall',
+    waterTip: 'Pour 1.5L when the top inch of soil is dry. Kale is quite forgiving! Signs of overwatering: slimy or dark patches at the base of stems, a musty smell. Signs of underwatering: leaves turn a duller blue-green and feel limp even in the morning.',
     proTip: 'Kale actually gets SWEETER after a light frost! It\'s one of the few veggies that benefits from cool Ontario fall weather.',
     whenToStart: 'Start indoors in March or direct sow after May 10. Plant again in late July for a great fall harvest that goes into November!',
     harvestNote: 'Pick the outer leaves first, leaving the centre to keep growing. It\'s incredibly productive!',
   },
   {
     id: 'cucumber', name: 'Cucumbers', emoji: '🥒', category: 'veggie',
-    waterDays: 1, harvestMin: 50, harvestMax: 65, perPot: 1,
+    waterDays: 1, waterDaysHeat: 1, waterLitres: 2.5, harvestMin: 50, harvestMax: 65, perPot: 1,
     sun: 'Full Sun ☀️', difficulty: 'Medium', frostSensitive: true,
     tagline: 'DAILY watering in July heat — they\'re thirsty!',
+    waterTip: 'Pour 2.5L every single day in summer — cucumbers are the thirstiest plant on this list. Always water at soil level, not on the leaves (prevents powdery mildew). Bitter cucumbers = inconsistent watering. Yellow, squishy base = too much water sitting in the pot — check your drainage.',
     proTip: 'Cucumbers are the thirstiest plant on this list. In July heat, check the pot daily. A small trellis helps them climb and saves valuable pot space.',
     whenToStart: 'Start indoors in early May. Move outside after May 20 when the soil is warm. They love summer heat!',
     harvestNote: 'Pick when 6–8 inches long. Left too long, they get bitter and seedy. Harvest often!',
@@ -886,18 +918,20 @@ const PLANTS = [
   // ── PEPPERS ──────────────────────────────────────────────────
   {
     id: 'jalapeno', name: 'Jalapeños', emoji: '🌶️', category: 'pepper',
-    waterDays: 2, harvestMin: 70, harvestMax: 90, perPot: 2,
+    waterDays: 2, waterDaysHeat: 1, waterLitres: 1.5, harvestMin: 70, harvestMax: 90, perPot: 2,
     sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: true,
     tagline: 'Let them turn red for double the heat and sweetness!',
+    waterTip: 'Give 1.5L and let the top inch dry out before the next watering. Peppers hate soggy feet! Signs of overwatering: leaves curl inward AND the soil is wet, yellowing leaves dropping off. Signs of underwatering: leaves curl upward, wilting in the morning before it gets hot.',
     proTip: 'Leave some on the plant until they turn red — red jalapeños are much spicier and sweeter than the green ones. Worth the wait!',
     whenToStart: 'Start indoors in early March — peppers are slow growers! Move outside after May 20.',
     harvestNote: 'Wear gloves when picking! The oils get on your hands and burn if you touch your eyes. Wash hands well after.',
   },
   {
     id: 'bell-pepper', name: 'Bell Peppers', emoji: '🫑', category: 'pepper',
-    waterDays: 2, harvestMin: 70, harvestMax: 95, perPot: 1,
+    waterDays: 2, waterDaysHeat: 2, waterLitres: 1.5, harvestMin: 70, harvestMax: 95, perPot: 1,
     sun: 'Full Sun ☀️', difficulty: 'Medium', frostSensitive: true,
     tagline: 'Sweet and colourful — worth every bit of patience',
+    waterTip: 'Pour 1.5L and let the top inch dry out between waterings. Key warning sign: blossom drop (flowers falling off before becoming peppers) is often caused by inconsistent watering — try to water at the same time each day. Yellow leaves = usually overwatered. Wilting at night = underwatered.',
     proTip: 'Bell peppers need the WHOLE Ontario summer to ripen to red or yellow. If fall arrives early, pick them green — still crisp and delicious!',
     whenToStart: 'Start indoors in early March — they\'re very slow starters. Move outside after May 20.',
     harvestNote: 'Green bells are just unripe coloured peppers! Wait for the colour change for full sweetness — it\'s worth the patience.',
@@ -905,27 +939,30 @@ const PLANTS = [
   // ── FLOWERS ──────────────────────────────────────────────────
   {
     id: 'marigold', name: 'Marigolds', emoji: '🌼', category: 'flower',
-    waterDays: 3, harvestMin: 45, harvestMax: 999, perPot: 3,
+    waterDays: 3, waterDaysHeat: 2, waterLitres: 1, harvestMin: 45, harvestMax: 999, perPot: 3,
     sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: false,
     tagline: 'Your whole garden\'s best natural pest fighter',
+    waterTip: 'Only 1L — marigolds are drought-tolerant and PREFER to dry out between waterings. Overwatering is the #1 way to kill them. Signs of overwatering: grey or mushy stems near the soil, rotting at the base, flowers turning brown and slimy. Signs of underwatering: leaves curl and crisp at the edges.',
     proTip: 'Plant marigolds near your vegetables — they repel aphids and other pests naturally. Free pest control, and they look gorgeous doing it!',
     whenToStart: 'Start indoors in April, or direct sow outside after May 20. They grow fast and bloom quickly!',
     harvestNote: 'Deadhead (pinch off spent flowers) every week or so for non-stop blooms all summer!',
   },
   {
     id: 'petunia', name: 'Petunias', emoji: '🌸', category: 'flower',
-    waterDays: 2, harvestMin: 30, harvestMax: 999, perPot: 3,
+    waterDays: 2, waterDaysHeat: 1, waterLitres: 1.5, harvestMin: 30, harvestMax: 999, perPot: 3,
     sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: true,
     tagline: 'Deadhead weekly for an explosion of colour all summer',
+    waterTip: 'Give 1.5L and make sure your pot has good drainage — soggy soil gives petunias root rot very fast. Water in the morning so leaves dry before evening. Signs of overwatering: yellowing leaves, stems turning brown and mushy at the base. Signs of underwatering: wilting and dropping flowers before they bloom.',
     proTip: 'Petunias LOVE to be deadheaded — pinch off dead or spent blooms every few days and they\'ll put on an absolute show all season long!',
     whenToStart: 'Buy transplants from a garden centre in late May and pop them straight into your containers.',
     harvestNote: 'A liquid fertilizer every 2 weeks keeps the blooms bursting. They\'re hungry plants but they reward you for it!',
   },
   {
     id: 'nasturtium', name: 'Nasturtiums', emoji: '🌺', category: 'flower',
-    waterDays: 4, harvestMin: 35, harvestMax: 999, perPot: 3,
+    waterDays: 4, waterDaysHeat: 3, waterLitres: 1, harvestMin: 35, harvestMax: 999, perPot: 3,
     sun: 'Part Sun to Full Sun', difficulty: 'Easy', frostSensitive: true,
     tagline: 'The flowers AND leaves are edible — dual purpose!',
+    waterTip: 'Only 1L every 3–4 days — nasturtiums are the driest-preferring plant on this list. The less you fuss over them, the better they flower. Signs of overwatering: all lush green leaves but no flowers at all, yellowing at soil level. Signs of underwatering: leaves look papery and edges brown.',
     proTip: 'The bright flowers and peppery leaves are both edible — beautiful and delicious in salads! One of the most useful container plants you can grow.',
     whenToStart: 'Direct sow seeds right into your outdoor pot after May 20. They hate being transplanted — sow where they\'ll live!',
     harvestNote: 'Don\'t over-fertilize! Nasturtiums PREFER poor soil. Too much fertilizer = all leaves, no flowers.',
@@ -933,36 +970,40 @@ const PLANTS = [
   // ── HERBS ────────────────────────────────────────────────────
   {
     id: 'mint', name: 'Mint', emoji: '🍃', category: 'herb',
-    waterDays: 2, harvestMin: 30, harvestMax: 999, perPot: 1,
+    waterDays: 2, waterDaysHeat: 1, waterLitres: 1, harvestMin: 30, harvestMax: 999, perPot: 1,
     sun: 'Part Shade to Full Sun', difficulty: 'Easy', frostSensitive: false,
     tagline: '⚠️ Its own pot only — it will take over everything!',
+    waterTip: 'Give 1L and keep the soil consistently moist but never waterlogged. Mint likes moisture! Signs of overwatering: yellowing leaves, a sour or musty smell from the soil. Signs of underwatering: dry, crispy leaf tips and a noticeably wilted look even in shade.',
     proTip: 'Mint MUST live in its own pot — it spreads like wildfire underground and will invade every other plant if it can. But in its own container, it\'s wonderful!',
     whenToStart: 'Buy a nursery transplant and plant anytime after May 10. It takes off quickly and is very forgiving.',
     harvestNote: 'Harvest by cutting stems just above a leaf node. The more you pick, the bushier and happier it gets. Great in tea, lemonade, and mojitos!',
   },
   {
     id: 'basil', name: 'Basil', emoji: '🌱', category: 'herb',
-    waterDays: 2, harvestMin: 30, harvestMax: 60, perPot: 2,
+    waterDays: 2, waterDaysHeat: 1, waterLitres: 1, harvestMin: 30, harvestMax: 60, perPot: 2,
     sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: true,
     tagline: 'The tomato\'s best friend in the pot and on the plate!',
+    waterTip: 'Pour 1L in the morning — basil is the most sensitive herb to both over and under watering. Let the top inch dry before watering again. Signs of overwatering: dark or black spots on leaves, stems turning dark and soft at the base. Signs of underwatering: dramatic drooping by midday even when it\'s not too hot — check the soil immediately if this happens.',
     proTip: 'Pinch off flower buds the MOMENT you see them. Once basil flowers (bolts), it stops producing tasty leaves. Keep it bushy by regular harvesting.',
     whenToStart: 'Plant ONLY after May 20 — basil dies in cold or even cold nights. Buy nursery transplants for the best success.',
     harvestNote: 'Pairs perfectly with your cherry tomatoes! Great fresh in salads, or make a quick pesto with salt, oil, and garlic.',
   },
   {
     id: 'chives', name: 'Chives', emoji: '🌾', category: 'herb',
-    waterDays: 3, harvestMin: 30, harvestMax: 999, perPot: 4,
+    waterDays: 3, waterDaysHeat: 2, waterLitres: 1, harvestMin: 30, harvestMax: 999, perPot: 4,
     sun: 'Full Sun to Part Shade', difficulty: 'Easy', frostSensitive: false,
     tagline: 'Perennial magic — plant once, enjoy for years!',
+    waterTip: 'Give 1L when the top 1–2 inches of soil feel dry. Chives are very forgiving and hard to kill! Signs of overwatering: yellow, mushy tips and a puddling smell from the soil. Signs of underwatering: the tips turn brown and papery and growth slows noticeably.',
     proTip: 'Chives are perennial — they\'ll come back every spring on their own! Cut them right down to 2 inches and they regrow like magic.',
     whenToStart: 'Plant nursery transplants anytime from May 10 onward. Very easy and very forgiving — great for beginners!',
     harvestNote: 'The pretty purple flowers are edible too! Sprinkle them over salads for a mild, oniony flavour and gorgeous colour.',
   },
   {
     id: 'rosemary', name: 'Rosemary', emoji: '🌿', category: 'herb',
-    waterDays: 5, harvestMin: 80, harvestMax: 999, perPot: 1,
+    waterDays: 5, waterDaysHeat: 4, waterLitres: 0.75, harvestMin: 80, harvestMax: 999, perPot: 1,
     sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: true,
     tagline: 'Loves hot sun and dry soil — container perfect!',
+    waterTip: 'Only 0.75L — less is always more with rosemary! Let the pot go almost completely dry between waterings. It actually thrives on neglect. Signs of overwatering (the #1 killer): soft or blackening stem tips, needles turning brown and dropping, a rotting smell from the soil. Signs of underwatering: needles turn grey and brittle — it\'s quite drought-tolerant but will tell you eventually.',
     proTip: 'Rosemary LOVES hot and dry conditions — it\'s practically made for sunny containers! Don\'t over-water. Wet feet = dead rosemary.',
     whenToStart: 'Buy a nursery transplant in late May. Consider bringing it indoors to a sunny windowsill over winter — it might just survive!',
     harvestNote: 'Snip woody stems as needed for cooking. Fresh rosemary with roasted potatoes or chicken is absolutely incredible.',
@@ -1076,6 +1117,7 @@ function buildNudges() {
   }
 
   // ── Per-plant nudges ──────────────────────────────────────────
+  const isHeatSeason = month >= 7 && month <= 8; // July & August
   for (const gi of garden) {
     const plant = PLANTS.find(p => p.id === gi.plantId);
     if (!plant) continue;
@@ -1084,25 +1126,32 @@ function buildNudges() {
     const daysSincePlanted = Math.max(0, Math.floor((now - planted) / 86400000));
     const displayName = gi.label ? `"${gi.label}" (${plant.name})` : plant.name;
 
+    // Use summer-adjusted watering frequency in July/August
+    const effectiveWaterDays = isHeatSeason && plant.waterDaysHeat
+      ? plant.waterDaysHeat
+      : plant.waterDays;
+    const litres = plant.waterLitres || 1.5;
+    const litreStr = `${litres}L`;
+
     // Watering
     let daysSinceWatered = gi.lastWatered
       ? (now - new Date(gi.lastWatered).getTime()) / 86400000
       : daysSincePlanted;
 
-    if (daysSinceWatered >= plant.waterDays) {
-      const overdue = Math.floor(daysSinceWatered - plant.waterDays);
+    if (daysSinceWatered >= effectiveWaterDays) {
+      const overdue = Math.floor(daysSinceWatered - effectiveWaterDays);
       nudges.push({
         type: 'water', icon: '💧', priority: overdue > 1 ? 1 : 2,
         h: `Water your ${displayName}!`,
         t: overdue > 0
-          ? `They're ${overdue + 1} day${overdue > 0 ? 's' : ''} overdue for a drink. Give them a good soak!`
-          : 'Time for a watering! Check the soil — if the top 2 inches feel dry, water thoroughly until it drains.',
+          ? `They're ${overdue + 1} day${overdue > 0 ? 's' : ''} overdue for a drink. Pour about ${litreStr} slowly until it drips from the drainage holes.`
+          : `Time for a watering! Poke 2 inches into the soil — if dry, pour ${litreStr} slowly until it drips from the bottom.${isHeatSeason ? ' 🌞 Peak summer — check daily!' : ''}`,
       });
-    } else if (daysSinceWatered >= plant.waterDays * 0.7) {
+    } else if (daysSinceWatered >= effectiveWaterDays * 0.7) {
       nudges.push({
         type: 'water', icon: '💧', priority: 3,
         h: `Check on your ${displayName}`,
-        t: 'They might be getting thirsty soon. Do the finger test — poke 2 inches into the soil; if it\'s dry, it\'s water time.',
+        t: `Getting close to watering time! Poke 2 inches into the soil — if it feels dry, go ahead and give them ${litreStr}.`,
       });
     }
 
@@ -1370,8 +1419,8 @@ function openDetail(plantId) {
             <div class="info-lbl">plants per 15L pot</div>
           </div>
           <div class="info-cell">
-            <div class="info-val">${plant.waterDays}d</div>
-            <div class="info-lbl">between waterings</div>
+            <div class="info-val">${plant.waterLitres || 1.5}L</div>
+            <div class="info-lbl">per watering session</div>
           </div>
           <div class="info-cell">
             <div class="info-val">${plant.sun.includes('Full Sun') ? '☀️' : '⛅'}</div>
@@ -1381,6 +1430,17 @@ function openDetail(plantId) {
             <div class="info-val">${plant.difficulty}</div>
             <div class="info-lbl">difficulty</div>
           </div>
+        </div>
+      </div>
+
+      <div class="dp-section">
+        <h3>💧 Watering Guide — 15L Container</h3>
+        <div class="water-guide">
+          <div class="water-guide-row">
+            <span class="wg-chip wg-amount">💧 ${plant.waterLitres || 1.5}L per session</span>
+            <span class="wg-chip wg-freq">every ${plant.waterDays} day${plant.waterDays > 1 ? 's' : ''}${plant.waterDaysHeat && plant.waterDaysHeat < plant.waterDays ? ` (daily in July/Aug)` : ''}</span>
+          </div>
+          <p class="wg-tip">${plant.waterTip || 'Water until it drips from the drainage holes, then let the top 2 inches dry before watering again.'}</p>
         </div>
       </div>
 
