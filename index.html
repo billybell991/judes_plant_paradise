@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#33691E">
+  <title>Jude's Plant Paradise 🌿</title>
+  <style>
+    :root {
+      --bg:              #F1F8E9;
+      --surface:         #FFFFFF;
+      --surface-warm:    #FFFDE7;
+      --primary:         #558B2F;
+      --primary-light:   #8BC34A;
+      --primary-dark:    #33691E;
+      --earth:           #795548;
+      --earth-light:     #D7CCC8;
+      --water:           #0277BD;
+      --water-light:     #E1F5FE;
+      --sun:             #F57F17;
+      --sun-light:       #FFF9C4;
+      --frost:           #C62828;
+      --frost-light:     #FFEBEE;
+      --harvest:         #E65100;
+      --harvest-light:   #FBE9E7;
+      --care:            #2E7D32;
+      --care-light:      #E8F5E9;
+      --text:            #1B1B1B;
+      --text-secondary:  #4E342E;
+      --text-light:      #757575;
+      --border:          #C5E1A5;
+      --shadow:          rgba(0,0,0,0.10);
+      --radius:          16px;
+      --radius-sm:       10px;
+      --header-h:        64px;
+      --nav-h:           62px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ── APP SHELL ─────────────────────────────────────────── */
+    #app {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+      background: var(--bg);
+    }
+
+    /* ── HEADER ─────────────────────────────────────────────── */
+    header {
+      background: linear-gradient(145deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: white;
+      padding: 10px 16px 8px;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .header-icon {
+      font-size: 26px;
+      animation: sun-pulse 4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .header-text h1 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+
+    .header-text p {
+      font-size: 11px;
+      opacity: 0.80;
+      margin-top: 2px;
+    }
+
+    /* ── MAIN SCROLL ─────────────────────────────────────────── */
+    main {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 12px 4px;
+    }
+
+    /* ── TABS ────────────────────────────────────────────────── */
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fade-up 0.28s ease; }
+
+    /* ── BOTTOM NAV ──────────────────────────────────────────── */
+    nav {
+      background: white;
+      border-top: 1px solid #E0E0E0;
+      display: flex;
+      height: var(--nav-h);
+      flex-shrink: 0;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.07);
+    }
+
+    .nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border: none;
+      background: none;
+      color: #9E9E9E;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 2px 4px;
+      position: relative;
+      transition: color 0.18s;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-btn .nav-icon { font-size: 22px; line-height: 1; }
+
+    .nav-btn.active { color: var(--primary); }
+
+    .nav-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 18%;
+      right: 18%;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px 2px 0 0;
+    }
+
+    /* ── CARDS ───────────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+
+    .card-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+
+    /* ── WEATHER CARD ────────────────────────────────────────── */
+    .weather-card {
+      background: linear-gradient(140deg, #E8F5E9 0%, #F1F8E9 100%);
+      border: 1px solid #C8E6C9;
+    }
+
+    .weather-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .weather-emoji { font-size: 42px; flex-shrink: 0; }
+
+    .weather-info h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1;
+    }
+
+    .weather-info p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .frost-banner {
+      background: var(--frost-light);
+      border: 2px solid #EF9A9A;
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      margin-top: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .frost-banner .fi { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+
+    .frost-banner p {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--frost);
+      line-height: 1.4;
+    }
+
+    .frost-banner p span {
+      display: block;
+      font-weight: 400;
+      font-size: 13px;
+      margin-top: 3px;
+      color: #B71C1C;
+    }
+
+    /* ── REMINDER CHIPS ──────────────────────────────────────── */
+    .nudges-empty {
+      text-align: center;
+      padding: 18px 8px;
+    }
+
+    .nudges-empty .ne-icon { font-size: 40px; margin-bottom: 10px; }
+
+    .nudges-empty p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .reminder-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 13px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+
+    .reminder-chip:last-child { margin-bottom: 0; }
+
+    .reminder-chip.water   { background: var(--water-light);   border-left: 4px solid var(--water); }
+    .reminder-chip.frost   { background: var(--frost-light);   border-left: 4px solid var(--frost); }
+    .reminder-chip.harvest { background: var(--harvest-light); border-left: 4px solid var(--harvest); }
+    .reminder-chip.care    { background: var(--care-light);    border-left: 4px solid var(--care); }
+    .reminder-chip.season  { background: var(--sun-light);     border-left: 4px solid var(--sun); }
+    .reminder-chip.ok      { background: #F1F8E9;              border-left: 4px solid var(--primary-light); }
+
+    .rc-icon { font-size: 22px; flex-shrink: 0; }
+
+    .rc-text h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .rc-text p  { font-size: 13px; color: var(--text-secondary); line-height: 1.4; }
+
+    /* ── MY GARDEN ───────────────────────────────────────────── */
+    .garden-empty {
+      text-align: center;
+      padding: 48px 24px 24px;
+    }
+
+    .garden-empty .ge-icon { font-size: 72px; margin-bottom: 16px; }
+
+    .garden-empty h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+
+    .garden-empty p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .garden-header {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 11px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .plant-row {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 13px 13px 10px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 7px var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border: 1px solid #E8F5E9;
+    }
+
+    .plant-row.flash { animation: water-flash 0.5s ease; }
+
+    .pr-emoji { font-size: 36px; flex-shrink: 0; }
+
+    .pr-info { flex: 1; min-width: 0; }
+
+    .pr-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pr-label {
+      font-size: 12px;
+      color: var(--earth);
+      margin-top: 1px;
+    }
+
+    .pr-meta {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    .pr-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .water-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .water-badge.good    { background: #DCEDC8; color: #1B5E20; }
+    .water-badge.soon    { background: #FFF9C4; color: #BF360C; }
+    .water-badge.overdue { background: #FFCDD2; color: #B71C1C; }
+
+    .btn-water {
+      background: var(--water);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    .btn-water:active { transform: scale(0.94); opacity: 0.85; }
+
+    .btn-remove {
+      background: none;
+      border: none;
+      color: #BDBDBD;
+      font-size: 11px;
+      cursor: pointer;
+      padding: 2px 4px;
+      text-decoration: underline;
+    }
+
+    /* ── FAB ─────────────────────────────────────────────────── */
+    .fab {
+      position: fixed;
+      bottom: calc(var(--nav-h) + 14px);
+      right: max(14px, calc((100vw - 480px) / 2 + 14px));
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+      z-index: 120;
+    }
+
+    .fab:active { transform: scale(0.90); box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+    .fab.hidden { display: none; }
+
+    /* ── BACKDROP ────────────────────────────────────────────── */
+    #backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.48);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s;
+    }
+
+    #backdrop.open { opacity: 1; pointer-events: all; }
+
+    /* ── BOTTOM SHEET ────────────────────────────────────────── */
+    .bsheet {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 22px 22px 0 0;
+      z-index: 300;
+      padding: 0 20px 36px;
+      transform: translateY(110%);
+      transition: transform 0.34s cubic-bezier(0.34, 1.3, 0.64, 1);
+      max-height: 88vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .bsheet.open { transform: translateY(0); }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      background: #E0E0E0;
+      border-radius: 2px;
+      margin: 14px auto 18px;
+    }
+
+    .sheet-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 20px;
+    }
+
+    /* ── FORM ────────────────────────────────────────────────── */
+    .form-group { margin-bottom: 16px; }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .form-group select,
+    .form-group input[type="date"],
+    .form-group input[type="text"] {
+      width: 100%;
+      padding: 13px 14px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 16px;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-appearance: none;
+      appearance: none;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+
+    .form-group select:focus,
+    .form-group input:focus { border-color: var(--primary); }
+
+    .btn-primary {
+      width: 100%;
+      padding: 16px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-primary:active { transform: scale(0.97); opacity: 0.9; }
+
+    /* ── PLANT GUIDE ─────────────────────────────────────────── */
+    .cat-pills {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 13px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .cat-pills::-webkit-scrollbar { display: none; }
+
+    .pill {
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 7px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      color: var(--text-secondary);
+      transition: all 0.18s;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 7px var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      border: 1px solid #E8F5E9;
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .guide-card:active { transform: scale(0.98); box-shadow: 0 1px 3px var(--shadow); }
+
+    .gc-emoji { font-size: 38px; flex-shrink: 0; }
+
+    .gc-info { flex: 1; min-width: 0; }
+
+    .gc-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .gc-tagline {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    .gc-badges {
+      display: flex;
+      gap: 5px;
+      margin-top: 7px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 10px;
+      background: #F1F8E9;
+      color: var(--primary-dark);
+      border: 1px solid #C8E6C9;
+    }
+
+    .badge.water-b { background: var(--water-light); color: #01579B; border-color: #B3E5FC; }
+
+    .gc-chevron { color: #BDBDBD; font-size: 20px; flex-shrink: 0; }
+
+    /* ── DETAIL PANEL ────────────────────────────────────────── */
+    #detail-panel {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--bg);
+      z-index: 400;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      transform: translateX(102%);
+      transition: transform 0.30s ease;
+    }
+
+    #detail-panel.open { transform: translateX(0); }
+
+    .dp-header {
+      background: linear-gradient(145deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 52px 20px 22px;
+      text-align: center;
+      position: relative;
+    }
+
+    .dp-back {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255,255,255,0.22);
+      border: none;
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .dp-emoji { font-size: 62px; }
+
+    .dp-header h2 {
+      font-size: 26px;
+      font-weight: 900;
+      margin-top: 8px;
+    }
+
+    .dp-sub {
+      font-size: 13px;
+      opacity: 0.82;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .dp-body { padding: 14px; }
+
+    .dp-section {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 11px;
+      box-shadow: 0 2px 7px var(--shadow);
+    }
+
+    .dp-section h3 {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+
+    .dp-section p {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .info-cell {
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .info-val {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1;
+    }
+
+    .info-lbl {
+      font-size: 10px;
+      color: var(--text-light);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    .pot-map {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 9px;
+    }
+
+    .pot-dot {
+      width: 32px;
+      height: 32px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .pro-tip-box {
+      background: var(--sun-light);
+      border-left: 4px solid var(--sun);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .btn-add-from-detail {
+      width: 100%;
+      padding: 16px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 2px;
+      margin-bottom: 18px;
+      font-family: inherit;
+    }
+
+    /* ── ANIMATIONS ──────────────────────────────────────────── */
+    @keyframes sun-pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.10); filter: drop-shadow(0 0 7px rgba(255,220,60,0.75)); }
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes water-flash {
+      0%   { background: var(--water-light); }
+      60%  { background: #B3E5FC; }
+      100% { background: var(--surface); }
+    }
+
+    /* ── UTILITY ─────────────────────────────────────────────── */
+    .spacer { height: 80px; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+  </style>
+</head>
+<body>
+<div id="app">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-icon">🌿</div>
+    <div class="header-text">
+      <h1>Jude's Plant Paradise</h1>
+      <p id="header-date">Loading…</p>
+    </div>
+  </header>
+
+  <!-- MAIN SCROLL -->
+  <main id="main-scroll">
+
+    <!-- TODAY TAB -->
+    <div class="tab-pane active" id="tab-today">
+      <div id="weather-section"></div>
+      <div id="nudges-section"></div>
+      <div id="season-section"></div>
+      <div class="spacer"></div>
+    </div>
+
+    <!-- MY GARDEN TAB -->
+    <div class="tab-pane" id="tab-garden">
+      <div id="garden-list"></div>
+      <div class="spacer"></div>
+    </div>
+
+    <!-- PLANT GUIDE TAB -->
+    <div class="tab-pane" id="tab-guide">
+      <div class="cat-pills" id="cat-pills"></div>
+      <div id="guide-list"></div>
+      <div class="spacer"></div>
+    </div>
+
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav>
+    <button class="nav-btn active" id="nav-today" onclick="showTab('today')">
+      <span class="nav-icon">🏠</span>Today
+    </button>
+    <button class="nav-btn" id="nav-garden" onclick="showTab('garden')">
+      <span class="nav-icon">🌱</span>My Garden
+    </button>
+    <button class="nav-btn" id="nav-guide" onclick="showTab('guide')">
+      <span class="nav-icon">📚</span>Plant Guide
+    </button>
+  </nav>
+
+</div><!-- /app -->
+
+<!-- FAB -->
+<button class="fab hidden" id="fab-add" onclick="openAddSheet(null)" title="Add a plant">+</button>
+
+<!-- BACKDROP -->
+<div id="backdrop" onclick="closeAll()"></div>
+
+<!-- ADD PLANT SHEET -->
+<div class="bsheet" id="add-sheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title">🌱 Add a Plant</div>
+  <div class="form-group">
+    <label for="sel-plant">What did you plant?</label>
+    <select id="sel-plant"></select>
+  </div>
+  <div class="form-group">
+    <label for="inp-date">When did you plant it?</label>
+    <input type="date" id="inp-date">
+  </div>
+  <div class="form-group">
+    <label for="inp-label">Nickname for this pot (optional)</label>
+    <input type="text" id="inp-label" placeholder="e.g. Front step, Big red pot…" maxlength="30">
+  </div>
+  <button class="btn-primary" onclick="confirmAdd()">Add to My Garden 🌿</button>
+</div>
+
+<!-- PLANT DETAIL PANEL -->
+<div id="detail-panel"><!-- filled by JS --></div>
+
+<script>
+// ================================================================
+// PLANT DATA
+// ================================================================
+const PLANTS = [
+  // ── VEGGIES ──────────────────────────────────────────────────
+  {
+    id: 'cherry-tomato', name: 'Cherry Tomatoes', emoji: '🍅', category: 'veggie',
+    waterDays: 2, harvestMin: 55, harvestMax: 80, perPot: 1,
+    sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: true,
+    tagline: 'Sweet, prolific, and oh-so-satisfying',
+    proTip: 'Stake or cage them — they get tall! Pinch off suckers (little shoots growing between the main stem and a branch) for bigger fruits.',
+    whenToStart: 'Start seeds indoors in early April. Move outside after May 20 once frost danger is past.',
+    harvestNote: 'Pick when fully red or orange. The more you pick, the more they produce — don\'t be shy!',
+  },
+  {
+    id: 'bush-beans', name: 'Bush Beans', emoji: '🫘', category: 'veggie',
+    waterDays: 2, harvestMin: 50, harvestMax: 65, perPot: 4,
+    sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: true,
+    tagline: 'Direct-sow straight in the pot — foolproof!',
+    proTip: 'Don\'t transplant beans — they hate it! Sow seeds directly in your outdoor pot after May 20. They\'ll sprout in about a week.',
+    whenToStart: 'Direct sow seeds straight into your outdoor container after May 20 — no indoor starting needed!',
+    harvestNote: 'Pick when pencil-thick and firm. Don\'t let them get fat and stringy — harvest often!',
+  },
+  {
+    id: 'kale', name: 'Kale', emoji: '🥬', category: 'veggie',
+    waterDays: 3, harvestMin: 55, harvestMax: 75, perPot: 2,
+    sun: 'Full Sun to Part Shade', difficulty: 'Easy', frostSensitive: false,
+    tagline: 'Frost-hardy and great all the way into fall',
+    proTip: 'Kale actually gets SWEETER after a light frost! It\'s one of the few veggies that benefits from cool Ontario fall weather.',
+    whenToStart: 'Start indoors in March or direct sow after May 10. Plant again in late July for a great fall harvest that goes into November!',
+    harvestNote: 'Pick the outer leaves first, leaving the centre to keep growing. It\'s incredibly productive!',
+  },
+  {
+    id: 'cucumber', name: 'Cucumbers', emoji: '🥒', category: 'veggie',
+    waterDays: 1, harvestMin: 50, harvestMax: 65, perPot: 1,
+    sun: 'Full Sun ☀️', difficulty: 'Medium', frostSensitive: true,
+    tagline: 'DAILY watering in July heat — they\'re thirsty!',
+    proTip: 'Cucumbers are the thirstiest plant on this list. In July heat, check the pot daily. A small trellis helps them climb and saves valuable pot space.',
+    whenToStart: 'Start indoors in early May. Move outside after May 20 when the soil is warm. They love summer heat!',
+    harvestNote: 'Pick when 6–8 inches long. Left too long, they get bitter and seedy. Harvest often!',
+  },
+  // ── PEPPERS ──────────────────────────────────────────────────
+  {
+    id: 'jalapeno', name: 'Jalapeños', emoji: '🌶️', category: 'pepper',
+    waterDays: 2, harvestMin: 70, harvestMax: 90, perPot: 2,
+    sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: true,
+    tagline: 'Let them turn red for double the heat and sweetness!',
+    proTip: 'Leave some on the plant until they turn red — red jalapeños are much spicier and sweeter than the green ones. Worth the wait!',
+    whenToStart: 'Start indoors in early March — peppers are slow growers! Move outside after May 20.',
+    harvestNote: 'Wear gloves when picking! The oils get on your hands and burn if you touch your eyes. Wash hands well after.',
+  },
+  {
+    id: 'bell-pepper', name: 'Bell Peppers', emoji: '🫑', category: 'pepper',
+    waterDays: 2, harvestMin: 70, harvestMax: 95, perPot: 1,
+    sun: 'Full Sun ☀️', difficulty: 'Medium', frostSensitive: true,
+    tagline: 'Sweet and colourful — worth every bit of patience',
+    proTip: 'Bell peppers need the WHOLE Ontario summer to ripen to red or yellow. If fall arrives early, pick them green — still crisp and delicious!',
+    whenToStart: 'Start indoors in early March — they\'re very slow starters. Move outside after May 20.',
+    harvestNote: 'Green bells are just unripe coloured peppers! Wait for the colour change for full sweetness — it\'s worth the patience.',
+  },
+  // ── FLOWERS ──────────────────────────────────────────────────
+  {
+    id: 'marigold', name: 'Marigolds', emoji: '🌼', category: 'flower',
+    waterDays: 3, harvestMin: 45, harvestMax: 999, perPot: 3,
+    sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: false,
+    tagline: 'Your whole garden\'s best natural pest fighter',
+    proTip: 'Plant marigolds near your vegetables — they repel aphids and other pests naturally. Free pest control, and they look gorgeous doing it!',
+    whenToStart: 'Start indoors in April, or direct sow outside after May 20. They grow fast and bloom quickly!',
+    harvestNote: 'Deadhead (pinch off spent flowers) every week or so for non-stop blooms all summer!',
+  },
+  {
+    id: 'petunia', name: 'Petunias', emoji: '🌸', category: 'flower',
+    waterDays: 2, harvestMin: 30, harvestMax: 999, perPot: 3,
+    sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: true,
+    tagline: 'Deadhead weekly for an explosion of colour all summer',
+    proTip: 'Petunias LOVE to be deadheaded — pinch off dead or spent blooms every few days and they\'ll put on an absolute show all season long!',
+    whenToStart: 'Buy transplants from a garden centre in late May and pop them straight into your containers.',
+    harvestNote: 'A liquid fertilizer every 2 weeks keeps the blooms bursting. They\'re hungry plants but they reward you for it!',
+  },
+  {
+    id: 'nasturtium', name: 'Nasturtiums', emoji: '🌺', category: 'flower',
+    waterDays: 4, harvestMin: 35, harvestMax: 999, perPot: 3,
+    sun: 'Part Sun to Full Sun', difficulty: 'Easy', frostSensitive: true,
+    tagline: 'The flowers AND leaves are edible — dual purpose!',
+    proTip: 'The bright flowers and peppery leaves are both edible — beautiful and delicious in salads! One of the most useful container plants you can grow.',
+    whenToStart: 'Direct sow seeds right into your outdoor pot after May 20. They hate being transplanted — sow where they\'ll live!',
+    harvestNote: 'Don\'t over-fertilize! Nasturtiums PREFER poor soil. Too much fertilizer = all leaves, no flowers.',
+  },
+  // ── HERBS ────────────────────────────────────────────────────
+  {
+    id: 'mint', name: 'Mint', emoji: '🍃', category: 'herb',
+    waterDays: 2, harvestMin: 30, harvestMax: 999, perPot: 1,
+    sun: 'Part Shade to Full Sun', difficulty: 'Easy', frostSensitive: false,
+    tagline: '⚠️ Its own pot only — it will take over everything!',
+    proTip: 'Mint MUST live in its own pot — it spreads like wildfire underground and will invade every other plant if it can. But in its own container, it\'s wonderful!',
+    whenToStart: 'Buy a nursery transplant and plant anytime after May 10. It takes off quickly and is very forgiving.',
+    harvestNote: 'Harvest by cutting stems just above a leaf node. The more you pick, the bushier and happier it gets. Great in tea, lemonade, and mojitos!',
+  },
+  {
+    id: 'basil', name: 'Basil', emoji: '🌱', category: 'herb',
+    waterDays: 2, harvestMin: 30, harvestMax: 60, perPot: 2,
+    sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: true,
+    tagline: 'The tomato\'s best friend in the pot and on the plate!',
+    proTip: 'Pinch off flower buds the MOMENT you see them. Once basil flowers (bolts), it stops producing tasty leaves. Keep it bushy by regular harvesting.',
+    whenToStart: 'Plant ONLY after May 20 — basil dies in cold or even cold nights. Buy nursery transplants for the best success.',
+    harvestNote: 'Pairs perfectly with your cherry tomatoes! Great fresh in salads, or make a quick pesto with salt, oil, and garlic.',
+  },
+  {
+    id: 'chives', name: 'Chives', emoji: '🌾', category: 'herb',
+    waterDays: 3, harvestMin: 30, harvestMax: 999, perPot: 4,
+    sun: 'Full Sun to Part Shade', difficulty: 'Easy', frostSensitive: false,
+    tagline: 'Perennial magic — plant once, enjoy for years!',
+    proTip: 'Chives are perennial — they\'ll come back every spring on their own! Cut them right down to 2 inches and they regrow like magic.',
+    whenToStart: 'Plant nursery transplants anytime from May 10 onward. Very easy and very forgiving — great for beginners!',
+    harvestNote: 'The pretty purple flowers are edible too! Sprinkle them over salads for a mild, oniony flavour and gorgeous colour.',
+  },
+  {
+    id: 'rosemary', name: 'Rosemary', emoji: '🌿', category: 'herb',
+    waterDays: 5, harvestMin: 80, harvestMax: 999, perPot: 1,
+    sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: true,
+    tagline: 'Loves hot sun and dry soil — container perfect!',
+    proTip: 'Rosemary LOVES hot and dry conditions — it\'s practically made for sunny containers! Don\'t over-water. Wet feet = dead rosemary.',
+    whenToStart: 'Buy a nursery transplant in late May. Consider bringing it indoors to a sunny windowsill over winter — it might just survive!',
+    harvestNote: 'Snip woody stems as needed for cooking. Fresh rosemary with roasted potatoes or chicken is absolutely incredible.',
+  },
+];
+
+// ================================================================
+// SEASONAL TIPS (by month number)
+// ================================================================
+const SEASONAL_TIPS = {
+  1:  { e:'📋', h:'January — Dream & Plan!',       t:'The garden is sleeping, but your imagination doesn\'t have to! Browse seed catalogues online and start dreaming about the summer ahead.' },
+  2:  { e:'🌱', h:'February — Order Seeds Now!',   t:'Order seeds online now — popular varieties sell out fast! OSC Seeds and West Coast Seeds are great options for Ontario gardeners.' },
+  3:  { e:'🌱', h:'March — Start Seeds Indoors!',  t:'Time to start slow-growing plants like peppers and tomatoes indoors! You\'ll need a very sunny south-facing window or a grow light.' },
+  4:  { e:'☀️', h:'April — Seedlings & Shopping!', t:'Keep indoor seedlings in bright light and moist soil. Garden centres are stocking up — a great time to browse transplants!' },
+  5:  { e:'🌡️', h:'May — Almost Showtime!',        t:'Havelock\'s last frost is usually around May 20–25. "Harden off" your plants this month — put them outside for a few hours daily to toughen them up before the big move.' },
+  6:  { e:'🌿', h:'June — You\'re Growing!',        t:'Everything should be outside in the sun now! Water regularly — containers dry out faster than garden beds, especially in full sun.' },
+  7:  { e:'🌞', h:'July — Peak Summer Heat!',       t:'Hot days mean thirsty pots! Try to check your containers every single day in July. Pro tip: lay a thin layer of straw or wood chips on top of the soil to slow evaporation — saves you a whole extra watering!' },
+  8:  { e:'🍅', h:'August — Harvest Season!',       t:'Harvests are coming fast! Pick veggies regularly — the more you pick, the more the plant produces. Don\'t let anything go to waste on the vine.' },
+  9:  { e:'🍂', h:'September — Watch for Frost!',   t:'First frost can arrive after mid-September in Havelock. Keep an eye on the nightly forecast and bring frost-sensitive plants inside when temps are forecast below 4°C.' },
+  10: { e:'❄️', h:'October — Wrap It Up!',           t:'Harvest everything before the first hard freeze. Empty your containers, refresh or store the soil, and tuck them away in the trailer for next year.' },
+  11: { e:'🏠', h:'November — Rest & Reflect!',     t:'The garden\'s done for the year! Make a quick note of what worked and what didn\'t — you\'ll thank yourself next March.' },
+  12: { e:'🎄', h:'December — Rest Up!',             t:'The ground is frozen and that\'s perfectly okay. Your containers are resting, and so should you. Spring will be here before you know it!' },
+};
+
+// ================================================================
+// STATE
+// ================================================================
+let currentTab = 'today';
+let currentCat  = 'veggie';
+let garden      = [];   // array of garden items
+let weather     = null; // Open-Meteo response
+let detailPlant = null; // plant shown in detail panel
+
+// ================================================================
+// LOCAL STORAGE
+// ================================================================
+function loadGarden() {
+  try { garden = JSON.parse(localStorage.getItem('jpp_v1') || '[]'); }
+  catch(e) { garden = []; }
+}
+
+function saveGarden() {
+  try { localStorage.setItem('jpp_v1', JSON.stringify(garden)); }
+  catch(e) {}
+}
+
+// ================================================================
+// WEATHER — Open-Meteo (free, no API key)
+// ================================================================
+async function fetchWeather() {
+  try {
+    const url = 'https://api.open-meteo.com/v1/forecast' +
+      '?latitude=44.4334&longitude=-77.8833' +
+      '&daily=temperature_2m_min,temperature_2m_max,weathercode' +
+      '&timezone=America%2FToronto&forecast_days=2';
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('bad response');
+    weather = await res.json();
+  } catch(e) {
+    weather = null;
+  }
+  renderToday();
+}
+
+function wxIcon(code) {
+  if (code === 0) return '☀️';
+  if (code <= 2)  return '⛅';
+  if (code <= 3)  return '☁️';
+  if (code <= 49) return '🌫️';
+  if (code <= 65) return '🌧️';
+  if (code <= 77) return '🌨️';
+  if (code <= 82) return '🌦️';
+  return '⛈️';
+}
+
+// ================================================================
+// REMINDERS ENGINE
+// ================================================================
+function buildNudges() {
+  const nudges = [];
+  const now    = Date.now();
+  const d      = weather?.daily;
+
+  // ── Frost warning ─────────────────────────────────────────────
+  const FROST_C = 2; // degrees Celsius threshold
+  const tLow0   = d?.temperature_2m_min?.[0];
+  const tLow1   = d?.temperature_2m_min?.[1];
+  const frostTonight   = tLow0 !== undefined && tLow0 <= FROST_C;
+  const frostTomorrow  = tLow1 !== undefined && tLow1 <= FROST_C;
+
+  if (frostTonight || frostTomorrow) {
+    const when = frostTonight ? 'Tonight' : 'Tomorrow night';
+    const temp = frostTonight ? tLow0 : tLow1;
+    const sensitive = garden
+      .filter(gi => PLANTS.find(p => p.id === gi.plantId)?.frostSensitive)
+      .map(gi => gi.label || PLANTS.find(p => p.id === gi.plantId)?.name);
+
+    if (sensitive.length > 0) {
+      nudges.push({
+        type: 'frost', icon: '🥶', priority: 0,
+        h: `${when}: Frost Warning!`,
+        t: `Bring in your ${sensitive.join(', ')} before dark — they can't handle frost (low: ${Math.round(temp)}°C).`,
+      });
+    } else {
+      nudges.push({
+        type: 'frost', icon: '🥶', priority: 0,
+        h: `${when}: Frost Warning!`,
+        t: `Low of ${Math.round(temp)}°C expected. No frost-sensitive plants logged, but good to know!`,
+      });
+    }
+  }
+
+  // ── Per-plant nudges ──────────────────────────────────────────
+  for (const gi of garden) {
+    const plant = PLANTS.find(p => p.id === gi.plantId);
+    if (!plant) continue;
+
+    const planted = new Date(gi.datePlanted + 'T12:00:00').getTime();
+    const daysSincePlanted = Math.max(0, Math.floor((now - planted) / 86400000));
+    const displayName = gi.label ? `"${gi.label}" (${plant.name})` : plant.name;
+
+    // Watering
+    let daysSinceWatered = gi.lastWatered
+      ? (now - new Date(gi.lastWatered).getTime()) / 86400000
+      : daysSincePlanted;
+
+    if (daysSinceWatered >= plant.waterDays) {
+      const overdue = Math.floor(daysSinceWatered - plant.waterDays);
+      nudges.push({
+        type: 'water', icon: '💧', priority: overdue > 1 ? 1 : 2,
+        h: `Water your ${displayName}!`,
+        t: overdue > 0
+          ? `They're ${overdue + 1} day${overdue > 0 ? 's' : ''} overdue for a drink. Give them a good soak!`
+          : 'Time for a watering! Check the soil — if the top 2 inches feel dry, water thoroughly until it drains.',
+      });
+    } else if (daysSinceWatered >= plant.waterDays * 0.7) {
+      nudges.push({
+        type: 'water', icon: '💧', priority: 3,
+        h: `Check on your ${displayName}`,
+        t: 'They might be getting thirsty soon. Do the finger test — poke 2 inches into the soil; if it\'s dry, it\'s water time.',
+      });
+    }
+
+    // Harvest window
+    if (plant.harvestMax < 900) {
+      if (daysSincePlanted >= plant.harvestMin && daysSincePlanted <= plant.harvestMax + 14) {
+        nudges.push({
+          type: 'harvest', icon: plant.emoji, priority: 2,
+          h: `${displayName} may be ready to harvest!`,
+          t: plant.harvestNote || `It's been ${daysSincePlanted} days since planting — time to check!`,
+        });
+      } else if (daysSincePlanted > plant.harvestMax + 14) {
+        nudges.push({
+          type: 'care', icon: '📅', priority: 4,
+          h: `${displayName} season is ending`,
+          t: `It's been ${daysSincePlanted} days — pick anything remaining and think about what to plant in that pot next!`,
+        });
+      }
+    }
+  }
+
+  nudges.sort((a, b) => a.priority - b.priority);
+  return nudges;
+}
+
+// ================================================================
+// RENDER — TODAY
+// ================================================================
+function renderToday() {
+  const now   = Date.now();
+  const month = new Date().getMonth() + 1;
+  const d     = weather?.daily;
+
+  // Weather card
+  let wxHtml;
+  if (d) {
+    const hi   = Math.round(d.temperature_2m_max[0]);
+    const lo   = Math.round(d.temperature_2m_min[0]);
+    const icon = wxIcon(d.weathercode[0]);
+    const frost = lo <= 2;
+    wxHtml = `
+      <div class="card weather-card">
+        <div class="card-label">🌤️ Havelock, Ontario — Today</div>
+        <div class="weather-row">
+          <div class="weather-emoji">${icon}</div>
+          <div class="weather-info">
+            <h2>High ${hi}°C</h2>
+            <p>Tonight's low: <strong>${lo}°C</strong></p>
+          </div>
+        </div>
+        ${frost ? `
+        <div class="frost-banner" style="margin-top:12px;">
+          <span class="fi">🥶</span>
+          <p>Frost risk tonight!
+            <span>Temperatures near freezing — bring frost-sensitive plants inside before dark.</span>
+          </p>
+        </div>` : ''}
+      </div>`;
+  } else {
+    const cold = month >= 9 || month <= 5;
+    wxHtml = `
+      <div class="card weather-card">
+        <div class="card-label">🌤️ Havelock, Ontario</div>
+        <div class="weather-row">
+          <div class="weather-emoji">🌿</div>
+          <div class="weather-info">
+            <h2>No connection</h2>
+            <p>Weather unavailable — check your internet and refresh.</p>
+          </div>
+        </div>
+        ${cold ? `
+        <div class="frost-banner" style="margin-top:12px;">
+          <span class="fi">⚠️</span>
+          <p>Frost season alert
+            <span>It's frost season in Havelock — check tonight's local forecast!</span>
+          </p>
+        </div>` : ''}
+      </div>`;
+  }
+  document.getElementById('weather-section').innerHTML = wxHtml;
+
+  // Nudges
+  const nudges = buildNudges();
+  let nudgesHtml;
+  if (garden.length === 0) {
+    nudgesHtml = `
+      <div class="card">
+        <div class="card-label">🌱 Today's Garden Nudges</div>
+        <div class="nudges-empty">
+          <div class="ne-icon">🪴</div>
+          <p>Add some plants to <strong>My Garden</strong> and I'll send you personal reminders right here — watering alerts, harvest nudges, frost warnings, care tips, and more!</p>
+          <button class="btn-primary" style="margin-top:16px;" onclick="showTab('garden')">Go to My Garden 🌱</button>
+        </div>
+      </div>`;
+  } else if (nudges.length === 0) {
+    nudgesHtml = `
+      <div class="card">
+        <div class="card-label">🌱 Today's Garden Nudges</div>
+        <div class="reminder-chip ok">
+          <span class="rc-icon">✅</span>
+          <div class="rc-text">
+            <h3>All good today!</h3>
+            <p>Your garden looks happy. No watering or care needed right now — check back tomorrow!</p>
+          </div>
+        </div>
+      </div>`;
+  } else {
+    const chips = nudges.map(n => `
+      <div class="reminder-chip ${n.type}">
+        <span class="rc-icon">${n.icon}</span>
+        <div class="rc-text">
+          <h3>${n.h}</h3>
+          <p>${n.t}</p>
+        </div>
+      </div>`).join('');
+    nudgesHtml = `
+      <div class="card">
+        <div class="card-label">🌱 Today's Garden Nudges</div>
+        ${chips}
+      </div>`;
+  }
+  document.getElementById('nudges-section').innerHTML = nudgesHtml;
+
+  // Seasonal tip
+  const tip = SEASONAL_TIPS[month] || SEASONAL_TIPS[6];
+  document.getElementById('season-section').innerHTML = `
+    <div class="reminder-chip season">
+      <span class="rc-icon">${tip.e}</span>
+      <div class="rc-text">
+        <h3>${tip.h}</h3>
+        <p>${tip.t}</p>
+      </div>
+    </div>`;
+}
+
+// ================================================================
+// RENDER — MY GARDEN
+// ================================================================
+function renderGarden() {
+  const el  = document.getElementById('garden-list');
+  const now = Date.now();
+
+  if (garden.length === 0) {
+    el.innerHTML = `
+      <div class="garden-empty">
+        <div class="ge-icon">🪴</div>
+        <h2>Your garden is empty!</h2>
+        <p>Tap the <strong>+</strong> button below to log your first plant.<br><br>
+        I'll remind you when to water, when to harvest, and when frost is coming — all personalised to what you've got in your pots!</p>
+      </div>`;
+    return;
+  }
+
+  const cards = garden.map((gi, idx) => {
+    const plant = PLANTS.find(p => p.id === gi.plantId);
+    if (!plant) return '';
+
+    const planted         = new Date(gi.datePlanted + 'T12:00:00').getTime();
+    const daysSincePlanted = Math.max(0, Math.floor((now - planted) / 86400000));
+
+    const daysSinceWatered = gi.lastWatered
+      ? (now - new Date(gi.lastWatered).getTime()) / 86400000
+      : daysSincePlanted;
+
+    let badgeCls  = 'good';
+    let badgeTxt  = '✅ Doing well';
+    if (daysSinceWatered >= plant.waterDays) {
+      badgeCls = 'overdue'; badgeTxt = '💧 Water now!';
+    } else if (daysSinceWatered >= plant.waterDays * 0.7) {
+      badgeCls = 'soon'; badgeTxt = '💧 Water soon';
+    }
+
+    const lastWTxt = gi.lastWatered
+      ? `Watered ${Math.floor(daysSinceWatered)}d ago`
+      : 'Not yet watered';
+
+    const labelHtml = gi.label ? `<div class="pr-label">📍 ${gi.label}</div>` : '';
+
+    return `
+      <div class="plant-row" id="prow-${idx}">
+        <div class="pr-emoji">${plant.emoji}</div>
+        <div class="pr-info">
+          <div class="pr-name">${plant.name}</div>
+          ${labelHtml}
+          <div class="pr-meta">Planted ${daysSincePlanted} day${daysSincePlanted !== 1 ? 's' : ''} ago · ${lastWTxt}</div>
+        </div>
+        <div class="pr-actions">
+          <span class="water-badge ${badgeCls}">${badgeTxt}</span>
+          <button class="btn-water" onclick="logWatering(${idx}, this)">💧 I Watered!</button>
+          <button class="btn-remove" onclick="removePlant(${idx})">Remove</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="garden-header">🌱 My Garden <span style="font-weight:400;font-size:13px;color:var(--text-light)">(${garden.length} pot${garden.length !== 1 ? 's' : ''})</span></div>
+    ${cards}`;
+}
+
+// ================================================================
+// RENDER — PLANT GUIDE
+// ================================================================
+function renderGuide() {
+  const cats = [
+    { id: 'veggie', l: '🥬 Veggies' },
+    { id: 'pepper', l: '🌶️ Peppers' },
+    { id: 'flower', l: '🌸 Flowers' },
+    { id: 'herb',   l: '🌿 Herbs'   },
+  ];
+
+  document.getElementById('cat-pills').innerHTML = cats.map(c => `
+    <button class="pill ${c.id === currentCat ? 'active' : ''}" onclick="setCat('${c.id}')">${c.l}</button>
+  `).join('');
+
+  const list = PLANTS.filter(p => p.category === currentCat);
+  document.getElementById('guide-list').innerHTML = list.map(p => `
+    <div class="guide-card" onclick="openDetail('${p.id}')">
+      <div class="gc-emoji">${p.emoji}</div>
+      <div class="gc-info">
+        <div class="gc-name">${p.name}</div>
+        <div class="gc-tagline">${p.tagline}</div>
+        <div class="gc-badges">
+          <span class="badge">🌱 ${p.difficulty}</span>
+          <span class="badge water-b">💧 every ${p.waterDays}d</span>
+          <span class="badge">${p.perPot} per 15L pot</span>
+        </div>
+      </div>
+      <div class="gc-chevron">›</div>
+    </div>
+  `).join('');
+}
+
+// ================================================================
+// PLANT DETAIL
+// ================================================================
+function openDetail(plantId) {
+  const plant = PLANTS.find(p => p.id === plantId);
+  if (!plant) return;
+  detailPlant = plant;
+
+  const harvestTxt = plant.harvestMax >= 900
+    ? 'Harvest all season long!'
+    : `${plant.harvestMin}–${plant.harvestMax} days from planting`;
+
+  const potDots = Array(plant.perPot).fill('<div class="pot-dot">🌱</div>').join('');
+
+  const potNote = plant.perPot === 1
+    ? 'This plant needs the whole 15L pot to itself.'
+    : `You can fit ${plant.perPot} of these in one 15L container.`;
+
+  document.getElementById('detail-panel').innerHTML = `
+    <div class="dp-header">
+      <button class="dp-back" onclick="closeDetail()">← Back</button>
+      <div class="dp-emoji">${plant.emoji}</div>
+      <h2>${plant.name}</h2>
+      <div class="dp-sub">${plant.tagline}</div>
+    </div>
+    <div class="dp-body">
+
+      <div class="dp-section">
+        <h3>Quick Facts</h3>
+        <div class="info-grid">
+          <div class="info-cell">
+            <div class="info-val">${plant.perPot}</div>
+            <div class="info-lbl">plants per 15L pot</div>
+          </div>
+          <div class="info-cell">
+            <div class="info-val">${plant.waterDays}d</div>
+            <div class="info-lbl">between waterings</div>
+          </div>
+          <div class="info-cell">
+            <div class="info-val">${plant.sun.includes('Full Sun') ? '☀️' : '⛅'}</div>
+            <div class="info-lbl">${plant.sun}</div>
+          </div>
+          <div class="info-cell">
+            <div class="info-val">${plant.difficulty}</div>
+            <div class="info-lbl">difficulty</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dp-section">
+        <h3>🪴 Pot Map — 15 Litre Container</h3>
+        <div class="pot-map">${potDots}</div>
+        <p style="font-size:13px;color:var(--text-light);margin-top:10px;">${potNote}</p>
+      </div>
+
+      <div class="dp-section">
+        <h3>📅 When to Plant</h3>
+        <p>${plant.whenToStart}</p>
+      </div>
+
+      <div class="dp-section">
+        <h3>🍽️ Harvest</h3>
+        <p>${harvestTxt}</p>
+        ${plant.harvestNote ? `<p style="color:var(--text-secondary);font-size:13px;margin-top:8px;">${plant.harvestNote}</p>` : ''}
+      </div>
+
+      <div class="dp-section">
+        <h3>⭐ Pro Tip</h3>
+        <div class="pro-tip-box">${plant.proTip}</div>
+      </div>
+
+      <button class="btn-add-from-detail" onclick="openAddSheet('${plant.id}')">
+        + Add to My Garden
+      </button>
+    </div>`;
+
+  document.getElementById('detail-panel').classList.add('open');
+  document.getElementById('backdrop').classList.add('open');
+  document.getElementById('backdrop').onclick = closeDetail;
+}
+
+function closeDetail() {
+  document.getElementById('detail-panel').classList.remove('open');
+  document.getElementById('backdrop').classList.remove('open');
+  document.getElementById('backdrop').onclick = closeAll;
+}
+
+// ================================================================
+// ADD PLANT SHEET
+// ================================================================
+function openAddSheet(preselect) {
+  // Close detail panel first if open
+  document.getElementById('detail-panel').classList.remove('open');
+
+  // Populate plant selector
+  const sel = document.getElementById('sel-plant');
+  sel.innerHTML = PLANTS.map(p =>
+    `<option value="${p.id}"${p.id === preselect ? ' selected' : ''}>${p.emoji} ${p.name}</option>`
+  ).join('');
+
+  // Default to today
+  document.getElementById('inp-date').value  = new Date().toISOString().slice(0, 10);
+  document.getElementById('inp-label').value = '';
+
+  document.getElementById('add-sheet').classList.add('open');
+  document.getElementById('backdrop').classList.add('open');
+  document.getElementById('backdrop').onclick = closeAll;
+}
+
+function confirmAdd() {
+  const plantId = document.getElementById('sel-plant').value;
+  const date    = document.getElementById('inp-date').value;
+  const label   = document.getElementById('inp-label').value.trim();
+
+  if (!plantId || !date) {
+    alert('Please choose a plant and enter a date!');
+    return;
+  }
+
+  // Guard against future dates
+  const today = new Date().toISOString().slice(0, 10);
+  if (date > today) {
+    alert('Planting date can\'t be in the future! Pick today or earlier.');
+    return;
+  }
+
+  const plant = PLANTS.find(p => p.id === plantId);
+  if (!plant) return;
+
+  garden.push({
+    id:          Date.now().toString(),
+    plantId,
+    datePlanted: date,
+    lastWatered: null,
+    label:       label || null,
+  });
+
+  saveGarden();
+  closeAll();
+  setTimeout(() => { showTab('garden'); }, 50);
+}
+
+// ================================================================
+// GARDEN ACTIONS
+// ================================================================
+function logWatering(idx, btn) {
+  garden[idx].lastWatered = new Date().toISOString();
+  saveGarden();
+  btn.textContent     = '✅ Done!';
+  btn.style.background = 'var(--primary)';
+  const row = document.getElementById(`prow-${idx}`);
+  if (row) row.classList.add('flash');
+  setTimeout(() => { renderGarden(); renderToday(); }, 700);
+}
+
+function removePlant(idx) {
+  const gi    = garden[idx];
+  const plant = PLANTS.find(p => p.id === gi.plantId);
+  const name  = gi.label ? `"${gi.label}"` : (plant?.name || 'this plant');
+  if (!confirm(`Remove ${name} from your garden?`)) return;
+  garden.splice(idx, 1);
+  saveGarden();
+  renderGarden();
+  renderToday();
+}
+
+// ================================================================
+// SHEET / PANEL HELPERS
+// ================================================================
+function closeAll() {
+  document.getElementById('add-sheet').classList.remove('open');
+  document.getElementById('detail-panel').classList.remove('open');
+  document.getElementById('backdrop').classList.remove('open');
+  document.getElementById('backdrop').onclick = closeAll;
+}
+
+// ================================================================
+// TAB NAVIGATION
+// ================================================================
+function showTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  document.getElementById(`nav-${tab}`).classList.add('active');
+
+  // FAB only shows in My Garden tab
+  document.getElementById('fab-add').classList.toggle('hidden', tab !== 'garden');
+
+  // Scroll main back to top
+  document.getElementById('main-scroll').scrollTop = 0;
+
+  if (tab === 'today')  renderToday();
+  if (tab === 'garden') renderGarden();
+  if (tab === 'guide')  renderGuide();
+}
+
+function setCat(cat) {
+  currentCat = cat;
+  renderGuide();
+}
+
+// ================================================================
+// INIT
+// ================================================================
+function init() {
+  // Header date
+  const opts = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' };
+  document.getElementById('header-date').textContent =
+    new Date().toLocaleDateString('en-CA', opts);
+
+  loadGarden();
+  renderToday();   // render with no weather first
+  fetchWeather();  // async — updates today when done
+}
+
+init();
+</script>
+</body>
+</html>
