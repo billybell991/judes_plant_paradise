@@ -1009,6 +1009,172 @@ const PLANTS = [
     whenToStart: 'Buy a nursery transplant in late May. Consider bringing it indoors to a sunny windowsill over winter — it might just survive!',
     harvestNote: 'Snip woody stems as needed for cooking. Fresh rosemary with roasted potatoes or chicken is absolutely incredible.',
   },
+
+  // ── MORE VEGGIES ──────────────────────────────────────────────
+  {
+    id: 'beets', name: 'Beets', emoji: '🟣', category: 'veggie',
+    waterDays: 3, waterDaysHeat: 2, waterLitres: 1.5, harvestMin: 55, harvestMax: 70, perPot: 3,
+    sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: false,
+    tagline: 'Grow the whole plant — roots AND leaves are edible!',
+    waterTip: 'Pour 1.5L when the top inch feels dry. Consistent moisture = smooth round beets. Irregular watering = cracked, misshapen roots. Signs of overwatering: yellowing lower leaves, waterlogged soil smell. Signs of underwatering: leaves wilt in the morning before it gets hot — check the soil right away.',
+    proTip: 'Don\'t pull thinnings — just snip the extras with scissors at soil level. The baby leaves are delicious in salads! The leafy tops are also edible — sauté them like Swiss chard.',
+    whenToStart: 'Direct sow seeds outdoors from early May — beets prefer cool soil and tolerate light frost. Sow again in mid-July for a sweet fall harvest.',
+    harvestNote: 'Pull when 2–3 inches across (golf ball to tennis ball size). Don\'t let them get too big — they go woody and tough. The greens are delicious too!',
+  },
+  {
+    id: 'carrot', name: 'Carrots (Dwarf)', emoji: '🥕', category: 'veggie',
+    waterDays: 2, waterDaysHeat: 2, waterLitres: 1.5, harvestMin: 65, harvestMax: 85, perPot: 6,
+    sun: 'Full Sun ☀️', difficulty: 'Medium', frostSensitive: false,
+    tagline: 'Use short varieties — Chantenay or Danvers are container gold',
+    waterTip: 'Give 1.5L consistently — carrots need even moisture for straight, smooth roots. Inconsistent watering causes forked, cracked, or bitter carrots. Signs of overwatering: soggy soil smell, root rot. Signs of underwatering: feathery tops look fine but roots are stunted and tough.',
+    proTip: 'MUST use a short variety — \"Chantenay\", \"Danvers Half Long\", or \"Paris Market\" at Canadian Tire work perfectly in 15L. Loosen the soil really well before planting so roots grow straight.',
+    whenToStart: 'Direct sow from early May. Very slow to germinate (up to 3 weeks!) — mark the spot with a stick or label so you don\'t accidentally assume nothing grew.',
+    harvestNote: 'Pull when the shoulder (top at soil level) is about 1 inch across. Homegrown carrots are SO much sweeter than store-bought — worth every bit of patience!',
+  },
+  {
+    id: 'leaf-lettuce', name: 'Leaf Lettuce', emoji: '🥗', category: 'veggie',
+    waterDays: 2, waterDaysHeat: 1, waterLitres: 1.5, harvestMin: 28, harvestMax: 55, perPot: 4,
+    sun: 'Part Shade to Full Sun', difficulty: 'Easy', frostSensitive: false,
+    tagline: 'Fastest veggie harvest — ready in under 4 weeks!',
+    waterTip: 'Give 1.5L and keep soil consistently moist — lettuce is 95% water! In July heat, check daily. Signs of overwatering: slimy lower leaves, musty smell from soil. Signs of underwatering: leaves turn bitter and bolt (go seedy and gross) almost overnight in heat.',
+    proTip: 'In July heat, move the pot to afternoon shade or it bolts fast. Spring and fall are lettuce\'s sweet spot in Ontario. It\'s one of the first AND last plants of the season!',
+    whenToStart: 'Direct sow from late April — it loves cool weather and handles light frost no problem. Plant again in mid-August for delicious fall salads right into October.',
+    harvestNote: 'Pick outer leaves as needed (\'cut and come again\') and the plant keeps producing. Best eaten the same day it\'s picked — the flavour is incredible fresh!',
+  },
+  {
+    id: 'radish', name: 'Radishes', emoji: '🔴', category: 'veggie',
+    waterDays: 2, waterDaysHeat: 1, waterLitres: 1, harvestMin: 22, harvestMax: 30, perPot: 8,
+    sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: false,
+    tagline: 'Ready in just 3 weeks — the fastest garden win ever!',
+    waterTip: 'Only 1L — keep moist but not soggy. Too much water = lush leafy tops and tiny, hollow roots. Signs of overwatering: spongy or hollow roots when you pull them. Signs of underwatering: very small, pithy, mouth-burning hot radishes.',
+    proTip: 'Radishes grow SO fast — plant a small batch every 2 weeks for continuous harvest. They\'re done before summer heat even arrives. Great spring and fall crop, and a fun project for kids!',
+    whenToStart: 'Direct sow from late April — they love cool weather. Avoid July heat (they bolt to seed instantly). Perfect spring and fall container crop.',
+    harvestNote: 'Pull when the shoulder is about marble-sized. Don\'t leave too long — they get pithy and intense. Slice into salads or eat with butter and sea salt!',
+  },
+  {
+    id: 'snap-peas', name: 'Snap Peas', emoji: '🫗', category: 'veggie',
+    waterDays: 2, waterDaysHeat: 2, waterLitres: 1.5, harvestMin: 55, harvestMax: 70, perPot: 3,
+    sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: false,
+    tagline: 'Sweet enough to eat right off the vine — kids love them!',
+    waterTip: 'Give 1.5L consistently — peas hate drying out while flowering. Signs of overwatering: yellowing leaves, rotting at the base of stems. Signs of underwatering: flowers drop off and pods are flat and stringy instead of plump and sweet.',
+    proTip: 'Peas need something to climb — a few bamboo sticks or a small twig teepee works great. Bonus: peas actually IMPROVE your soil by adding nitrogen naturally!',
+    whenToStart: 'Direct sow from late April — peas love cool weather and handle frost fine. This is one of the FIRST things to go in the pot each spring. They\'re done before the real summer heat hits.',
+    harvestNote: 'Pick when the pod is plump and the peas inside feel round. Sweetest eaten right in the garden! The more you pick, the more the plant keeps producing.',
+  },
+  {
+    id: 'spinach', name: 'Spinach', emoji: '🥬', category: 'veggie',
+    waterDays: 2, waterDaysHeat: 1, waterLitres: 1.5, harvestMin: 35, harvestMax: 50, perPot: 4,
+    sun: 'Part Shade to Full Sun', difficulty: 'Easy', frostSensitive: false,
+    tagline: 'Spring and fall star — plant it before kale, harvest before heat',
+    waterTip: 'Keep soil consistently moist with 1.5L — spinach is mostly water! In warm weather check daily. Signs of overwatering: dark, slimy lower leaves. Signs of underwatering: leaves pale quickly, then bolt to seed — it happens fast.',
+    proTip: 'Spinach bolts (goes bitter and seedy) fast in summer heat. Plant in April–June, then again in mid-August for the best fall harvest. In July, skip it and use that pot for something heat-loving!',
+    whenToStart: 'Direct sow from late April — very frost tolerant, one of the first pot-fillers of spring. Plant again mid-August for fall harvest right into October.',
+    harvestNote: 'Pick outer leaves as needed. Baby spinach (young tender leaves) is the sweetest. Toss fresh in salads or wilt into pasta, eggs, or soups.',
+  },
+  {
+    id: 'swiss-chard', name: 'Swiss Chard', emoji: '🌈', category: 'veggie',
+    waterDays: 2, waterDaysHeat: 2, waterLitres: 1.5, harvestMin: 50, harvestMax: 70, perPot: 2,
+    sun: 'Full Sun to Part Shade', difficulty: 'Easy', frostSensitive: false,
+    tagline: 'Rainbow stems, huge harvest — the workhorse of containers',
+    waterTip: 'Give 1.5L when the top inch is dry. Chard is tough and forgiving! Signs of overwatering: slimy dark patches at the base, musty soil smell. Signs of underwatering: leaves droop dramatically in the afternoon — a good drink and it perks right back up within the hour.',
+    proTip: 'Get the \"Rainbow Chard\" variety for stunning red, yellow, orange, and white stems — beautiful AND productive. One of the most reliable, heat-tolerant greens for Ontario container gardens.',
+    whenToStart: 'Direct sow or transplant from May onward. Handles both cool spring AND summer heat better than most greens. One of the most dependable container plants you can grow.',
+    harvestNote: 'Pick outer leaves regularly all season long until frost. Treat the coloured stems like kale — stir-fried with garlic and olive oil, they\'re absolutely delicious.',
+  },
+
+  // ── MORE FLOWERS ────────────────────────────────────────────
+  {
+    id: 'dwarf-sunflower', name: 'Sunflowers (Dwarf)', emoji: '🌛', category: 'flower',
+    waterDays: 3, waterDaysHeat: 2, waterLitres: 1.5, harvestMin: 60, harvestMax: 80, perPot: 1,
+    sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: true,
+    tagline: 'Big cheery blooms in a small package — kids love them!',
+    waterTip: 'Give 1.5L and let the top inch dry between waterings — sunflowers are surprisingly drought-tolerant once established. Signs of overwatering: lower leaves yellow and drop. Signs of underwatering: leaves go limp and papery at the edges in the cool morning (not just afternoon wilt from heat).',
+    proTip: 'Look for \"dwarf\" or \"patio\" varieties at Canadian Tire — \"Suntastic\" or \"Little Becka\" stay under 60cm and are perfect for containers. Full-size varieties will fall over and tip your pot!',
+    whenToStart: 'Direct sow after May 20 or buy transplants in late May. They grow fast and put on a gorgeous summer show. One of the easiest flowers you can grow from seed.',
+    harvestNote: 'Enjoy the blooms all summer! Let the seed head dry on the stem in fall — the birds will go absolutely wild for the seeds. You can also harvest and roast them yourself.',
+  },
+  {
+    id: 'geranium', name: 'Geraniums', emoji: '🌸', category: 'flower',
+    waterDays: 3, waterDaysHeat: 2, waterLitres: 1, harvestMin: 40, harvestMax: 999, perPot: 2,
+    sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: true,
+    tagline: 'Classic Ontario patio flower — tough and incredibly colourful',
+    waterTip: 'Only 1L — let the soil dry out a bit between waterings. Geraniums HATE wet feet. Signs of overwatering: yellow lower leaves, soft dark stems at the base, rotting smell. Signs of underwatering: leaves curl and flower stems go limp and droop.',
+    proTip: 'Pinch off spent flower clusters right at the stem for continuous blooms all summer. Pro move: bring your geraniums inside before frost and keep on a sunny windowsill — they\'ll easily survive winter and go back out next May!',
+    whenToStart: 'Buy transplants from Canadian Tire or a garden centre after May 20. One of the most reliable, foolproof patio plants in Ontario.',
+    harvestNote: 'Blooms non-stop from late May until frost with regular deadheading. Bring indoors before frost — you can reuse the same plant for years!',
+  },
+  {
+    id: 'pansy', name: 'Pansies', emoji: '💐', category: 'flower',
+    waterDays: 3, waterDaysHeat: 2, waterLitres: 1, harvestMin: 20, harvestMax: 999, perPot: 5,
+    sun: 'Full Sun to Part Shade', difficulty: 'Easy', frostSensitive: false,
+    tagline: 'First spring colour — plant them before the last frost!',
+    waterTip: 'Give 1L and let the top inch dry between waterings. Pansies rot easily in soggy soil. Signs of overwatering: wilting DESPITE wet soil (root rot), mushy stems at the base. Signs of underwatering: flowers close and wilt even on mild cool days.',
+    proTip: 'Pansies actually HANDLE frost — they\'re one of the first things you can plant outside in late April! They prefer cool weather and will fade out in July heat. Swap them for petunias or marigolds by late June.',
+    whenToStart: 'Plant from late April — they love the cool and can take a frost. Get some colour going early while everything else is still indoors!',
+    harvestNote: 'Blooms beautifully in cool spring weather. Deadhead spent flowers regularly. By late June in Havelock, replace with summer heat-lovers.',
+  },
+  {
+    id: 'snapdragon', name: 'Snapdragons', emoji: '🌷', category: 'flower',
+    waterDays: 3, waterDaysHeat: 2, waterLitres: 1, harvestMin: 35, harvestMax: 999, perPot: 3,
+    sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: false,
+    tagline: 'Tall dramatic spikes of colour — kids love snapping the blooms!',
+    waterTip: 'Give 1L at the base only — wet leaves on snapdragons can cause rust fungus. Let the top inch dry between waterings. Signs of overwatering: rust-coloured spots on leaves, mushy stem at base. Signs of underwatering: flower spikes go limp and buds don\'t open properly.',
+    proTip: 'The \"snapping\" jaw of the flower is endlessly entertaining for kids! They tolerate light frost, so plant them early in May. They bloom in spring, slow down in July heat, then put on a second show in August–September.',
+    whenToStart: 'Buy transplants and plant from early May — they handle light frost and prefer cool weather to start. A great companion to pansies for spring colour.',
+    harvestNote: 'Deadhead by cutting spent spikes at the base for continuous blooms. They surprise you with a great second flush in late summer when temps cool down!',
+  },
+
+  // ── MORE HERBS ──────────────────────────────────────────────
+  {
+    id: 'dill', name: 'Dill', emoji: '🌾', category: 'herb',
+    waterDays: 3, waterDaysHeat: 2, waterLitres: 1, harvestMin: 40, harvestMax: 70, perPot: 2,
+    sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: true,
+    tagline: 'Essential for homemade pickles — and it looks absolutely gorgeous!',
+    waterTip: 'Give 1L and let the top inch dry between waterings. Dill doesn\'t like wet roots. Signs of overwatering: yellowing feathery leaves, drooping hollow stems. Signs of underwatering: the feathery fronds turn brown and crispy at the tips.',
+    proTip: 'Don\'t plant dill near fennel — they cross-pollinate and both taste weird. DO plant it near your cucumbers — great flavour companions! Dill self-seeds freely, so you may get \"volunteer\" plants next year for free.',
+    whenToStart: 'Direct sow after May 20 — dill hates being transplanted, so sow seeds right in the pot it\'ll live in. Fast-growing and very rewarding!',
+    harvestNote: 'Harvest the feathery fronds anytime for cooking or salads. Let flower heads develop for pickling dill. Once it sets seed, the plant is done — pull it and replant for fall.',
+  },
+  {
+    id: 'lavender', name: 'Lavender', emoji: '💜', category: 'herb',
+    waterDays: 5, waterDaysHeat: 4, waterLitres: 0.75, harvestMin: 90, harvestMax: 999, perPot: 1,
+    sun: 'Full Sun ☀️', difficulty: 'Medium', frostSensitive: true,
+    tagline: 'Heaven-scented, drought-tough, and bees absolutely love it',
+    waterTip: 'Only 0.75L — lavender needs to nearly dry out between waterings. It\'s from the Mediterranean and HATES wet roots. Signs of overwatering (the #1 killer): the whole plant goes grey-brown and suddenly dies, stems rot at the base, musty smell. Signs of underwatering: almost impossible in a container — it\'s very drought-tolerant.',
+    proTip: 'Use English lavender (Lavandula angustifolia) — the hardiest type for Ontario. Zone 5a is borderline for overwintering in containers, so consider burying the pot in the ground in fall or bringing it into a cool shed.',
+    whenToStart: 'Buy a nursery transplant in late May and put it in the hottest, sunniest spot you have. More sun and heat = more blooms and stronger fragrance.',
+    harvestNote: 'Cut stems just before the flowers fully open for maximum fragrance. Dry in bunches upside-down — the smell in the trailer all winter is absolutely amazing.',
+  },
+  {
+    id: 'oregano', name: 'Oregano', emoji: '🌿', category: 'herb',
+    waterDays: 4, waterDaysHeat: 3, waterLitres: 0.75, harvestMin: 40, harvestMax: 999, perPot: 2,
+    sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: false,
+    tagline: 'Perennial, drought-tough, and the secret to great pasta sauce!',
+    waterTip: 'Only 0.75L and let the pot go mostly dry — oregano is Mediterranean and loves drought! Signs of overwatering: yellow mushy leaves, stems rotting at the base, sour smell. Signs of underwatering: leaves shrivel slightly and go a bit grey — give it a drink and it bounces right back.',
+    proTip: 'Oregano is perennial in zone 5a — it may overwinter in the pot with some mulch! Harvest heavily in late July just before it flowers for the most intense flavour. Dried homegrown oregano blows store-bought out of the water.',
+    whenToStart: 'Plant a nursery transplant anytime after May 10. Extremely low-maintenance — one of the most forgiving herbs in the garden.',
+    harvestNote: 'Snip stems regularly — the more you harvest, the bushier it grows. Great fresh or dried. Try it with roasted potatoes, pizza, pasta sauces, and grilled meats.',
+  },
+  {
+    id: 'parsley', name: 'Parsley', emoji: '🌱', category: 'herb',
+    waterDays: 2, waterDaysHeat: 2, waterLitres: 1, harvestMin: 70, harvestMax: 999, perPot: 2,
+    sun: 'Full Sun to Part Shade', difficulty: 'Medium', frostSensitive: false,
+    tagline: 'Way more than a garnish — an incredibly versatile kitchen herb',
+    waterTip: 'Give 1L when the top inch is dry — parsley likes consistent moisture but not soggy soil. Signs of overwatering: yellowing leaves, stem rot at base, musty smell. Signs of underwatering: leaves curl inward and lose their bright, deep green colour.',
+    proTip: 'Parsley is VERY slow from seed (up to 3 weeks!) — buy transplants from Canadian Tire for a much easier start. It\'s biennial, meaning it may survive the winter and give you a bonus second year of harvest!',
+    whenToStart: 'Buy transplants and plant from May 10. It tolerates light frost so you can get it going a bit early. Much easier and faster than growing from seed.',
+    harvestNote: 'Always harvest from the outside stems first, leaving the centre crown to keep growing. Add to potatoes, eggs, fish, pasta, soups, salads — it\'s incredibly versatile, not just a garnish!',
+  },
+  {
+    id: 'thyme', name: 'Thyme', emoji: '🍃', category: 'herb',
+    waterDays: 4, waterDaysHeat: 3, waterLitres: 0.75, harvestMin: 40, harvestMax: 999, perPot: 3,
+    sun: 'Full Sun ☀️', difficulty: 'Easy', frostSensitive: false,
+    tagline: 'Perennial, aromatic, drought-tough, and bees love the flowers!',
+    waterTip: 'Only 0.75L and let the pot dry completely between waterings — thyme is Mediterranean and hates wet roots. Signs of overwatering: grey, woody die-back spreading from the inside of the plant out. Signs of underwatering: almost never a real problem — it\'s very tough.',
+    proTip: 'Thyme is perennial and may well overwinter in the container with some mulch! The tiny purple flowers that appear in summer are also edible — bees go crazy for them. More sun = stronger flavour.',
+    whenToStart: 'Plant a nursery transplant from May 10 onward. Essentially impossible to kill once it\'s established — perfect for a low-maintenance garden.',
+    harvestNote: 'Snip stems anytime. Fresh thyme is incredible with roasted chicken, potatoes, in soups or on pizza. It dries beautifully too — the more you trim, the bushier and better it grows.',
+  },
 ];
 
 // ================================================================
@@ -1376,7 +1542,7 @@ function renderGuide() {
     <button class="pill ${c.id === currentCat ? 'active' : ''}" onclick="setCat('${c.id}')">${c.l}</button>
   `).join('');
 
-  const list = PLANTS.filter(p => p.category === currentCat);
+  const list = [...PLANTS.filter(p => p.category === currentCat)].sort((a, b) => a.name.localeCompare(b.name));
   document.getElementById('guide-list').innerHTML = list.map(p => `
     <div class="guide-card" onclick="openDetail('${p.id}')">
       <div class="gc-emoji">${p.emoji}</div>
@@ -1501,7 +1667,7 @@ function openAddSheet(preselect) {
 
   // Populate plant selector
   const sel = document.getElementById('sel-plant');
-  sel.innerHTML = PLANTS.map(p =>
+  sel.innerHTML = [...PLANTS].sort((a, b) => a.name.localeCompare(b.name)).map(p =>
     `<option value="${p.id}"${p.id === preselect ? ' selected' : ''}>${p.emoji} ${p.name}</option>`
   ).join('');
 
